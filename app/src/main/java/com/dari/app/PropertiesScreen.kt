@@ -7,8 +7,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 data class DariProperty(
@@ -21,6 +22,8 @@ data class DariProperty(
 
 @Composable
 fun PropertiesScreen() {
+    val context = LocalContext.current
+
     val properties = listOf(
         DariProperty(
             "بيت للبيع",
@@ -87,11 +90,7 @@ fun PropertiesScreen() {
                                 Intent.ACTION_VIEW,
                                 Uri.parse("https://wa.me/$phone?text=$message")
                             )
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            runCatching {
-                                androidx.compose.ui.platform.LocalContext.current
-                                    .startActivity(intent)
-                            }
+                            context.startActivity(intent)
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
