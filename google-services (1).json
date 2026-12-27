@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1045001242189",
+    "project_id": "dari-realestate-72a8a",
+    "storage_bucket": "dari-realestate-72a8a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1045001242189:android:37b8675dd37bd2b878be04",
+        "android_client_info": {
+          "package_name": "com.dari.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrYt8wU2sSwK6CmACX1Hr4KZTj3P4joKA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
