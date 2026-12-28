@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Dari"
 include(":app")
+project(":app").projectDir = file("app/app")
