@@ -23,31 +23,11 @@ jobs:
       - name: إعداد Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: فحص ملفات المشروع
-        run: |
-          echo "=== ROOT ==="
-          pwd
-          ls -la
-          echo "=== PROGRAM ==="
-          ls -la "برنامج"
-          echo "=== APP ==="
-          ls -la "برنامج/app"
-          echo "=== SETTINGS ==="
-          cat settings.gradle.kts
-          echo "=== APP GRADLE ==="
-          cat "برنامج/app/build.gradle.kts"
-
-      - name: فحص مهام Gradle
-        run: gradle projects
-
-      - name: فحص مهام التطبيق
-        run: gradle :app:tasks --all
-
-      - name: بناء APK
+      - name: بناء التطبيق
         run: gradle :app:assembleDebug
 
       - name: حفظ APK
         uses: actions/upload-artifact@v4
         with:
           name: Dari-APK
-          path: برنامج/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
